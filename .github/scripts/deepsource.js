@@ -29,7 +29,7 @@ async function waitForAnalysis({ token, commit, fetcher = fetch, delay = sleep, 
     } else if (result?.data?.run) {
       const run = result.data.run;
       const repository = String(run.repository?.vcsUrl || '').replace(/\/$/, '').replace(/\.git$/i, '').toLowerCase();
-      if (run.commitOid !== commit || repository !== 'https://github.com/sahanag14/devops_oee') throw new Error('DeepSource analysis does not match the expected repository and commit.');
+      if (run.commitOid !== commit || repository !== 'https://github.com/chinmaye1212/devops_oee') throw new Error('DeepSource analysis does not match the expected repository and commit.');
       if (run.status === 'SUCCESS') {
         log(`DeepSource analysis status: SUCCESS\nIssues introduced: ${run.summary?.occurrencesIntroduced ?? 'unavailable'}\n`);
         return;
