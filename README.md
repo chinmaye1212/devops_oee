@@ -44,4 +44,6 @@ Sign in as the employee, raise a ticket and check its Submitted status under Tra
 
 The existing pipeline remains sequential: GitHub Source → Build and Test → DeepSource → Semgrep/Trivy → Render. The deployment job runs only on `main` after the preceding jobs pass. DeepSource is checked against the matching commit. Existing GitHub secrets are unchanged.
 
+
+
 On Render, set `NODE_ENV=production`, `SESSION_SECRET`, and the four initial-account variables in the service's private environment settings. Use `npm ci` as the build command and `npm start` as the start command. **Render's ordinary filesystem is ephemeral:** without a persistent disk mounted at `DATA_DIR`, accounts, tickets and sessions can be lost on restart or redeploy. Render persistent disks may require a paid plan. For a free demonstration, accept that data may be reset, or run the app locally with a persistent directory. Use one instance only. Verify the service's own automatic-deploy setting does not bypass the GitHub Actions gates.
