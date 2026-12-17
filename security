@@ -1,2 +1,1 @@
 //hardcode password in this file
-const password = process.env.PASSWORD;
