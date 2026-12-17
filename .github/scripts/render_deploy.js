@@ -1,5 +1,5 @@
 const { setTimeout: sleep } = require('node:timers/promises');
-const SERVICE = 'srv-dcbcj8flk1mc73d3hfdg';
+const SERVICE = 'srv-dchrvnlbedkc73805tmg';
 const API = `https://api.render.com/v1/services/${SERVICE}`;
 
 async function deploy({ key, hook, commit, verifyOnly = false, fetcher = fetch, delay = sleep, now = Date.now, timeoutMs = 1200000, log = message => process.stdout.write(message) }) {
@@ -45,7 +45,7 @@ async function deploy({ key, hook, commit, verifyOnly = false, fetcher = fetch, 
       if (current.commit?.id !== commit) throw new Error('Render deploy commit does not match the workflow commit.');
       log(`Render deployment status: ${current.status}\n`);
       if (current.status === 'live') {
-        const page = await fetcher('https://devops-oee.onrender.com/', { redirect: 'error', signal: AbortSignal.timeout(90000) });
+        const page = await fetcher('https://devops-oee-hmch.onrender.com/', { redirect: 'error', signal: AbortSignal.timeout(90000) });
         if (page.status !== 200) throw new Error('Live website did not return HTTP 200.');
         log('Verified deployment is live and website returned HTTP 200.\n');
         return;
